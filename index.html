@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singleton Design Pattern Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #f3f3f3;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 500px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2d2d2d;
+        }
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        #output {
+            margin-top: 20px;
+            font-size: 18px;
+            color: rgb(0, 90, 0);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Singleton Design Pattern Example</h1>
+    <p>This webpage demonstrates how a Singleton ensures only a single instance is created.</p>
+
+    <button onclick="createInstance()">Create/Get Instance</button>
+
+    <h3 id="output"></h3>
+</div>
+
+<script>
+    // Singleton Pattern Implementation
+    const Singleton = (function () {
+        let instance;
+
+        function createObject() {
+            return {
+                message: "Singleton instance created at: " + new Date().toLocaleTimeString()
+            };
+        }
+
+        return {
+            getInstance: function () {
+                if (!instance) {
+                    instance = createObject();
+                }
+                return instance;
+            }
+        };
+    })();
+
+    // Function called on button click
+    function createInstance() {
+        const obj = Singleton.getInstance();
+        document.getElementById("output").innerText = obj.message;
+    }
+</script>
+
+</body>
+</html>
